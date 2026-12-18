@@ -2,14 +2,16 @@
 
 *Research · Hanyang University · Python and scikit-mobility*
 
-Does returning to a place help you remember a previous visit? [Choi et al. (2025)](#reference) examined how often people visited a location and how long they spent there before a memory test.
+Does returning to a place help you remember a previous visit? [Choi et al. (2025)](#reference) studied this question using five weeks of smartphone location tracking and memory prompts delivered during daily life.
 
-## From GPS traces to visits
+## Code guide
 
-- [Detect stays](visits.py) filters imprecise GPS readings and identifies intervals spent within a small area.
-- [Group repeated visits](places.py) clusters nearby stays, then summarizes each place by its median coordinates and visit count.
+- [Stay detection and clustering](src/stop_point) filters GPS fixes, groups visits into places, and assigns later visits to existing or new clusters.
+- [Prompt timing](src/experience_sampling/prompt_timing.py) checks location stability, time of day, and prior prompts before drawing a sampling time.
+- [Cue selection](src/experience_sampling/cue_selection.py) balances same-place and different-place questions and skips answered visits.
+- [Time utilities](src/trac_lib.py) calculate visit midpoints and convert timestamps.
 
-**Data** · Five weeks of smartphone location tracking and in-the-moment memory prompts. This selection covers spatial processing and excludes location records, maps, and participant messaging.
+The sampling functions are extracted from the study application. Participant data, deployment code, and messaging integrations are excluded.
 
 ## Reference
 
