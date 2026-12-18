@@ -15,7 +15,7 @@ Does returning to a familiar place help people remember a past visit? I independ
 
 ## Statistical analysis
 
-I reviewed and helped refine selected analyses conducted by the research team.
+**Role** | Reviewed and refined selected statistical analyses.
 
 The [R script](src/analysis/cdm_analysis.R) summarizes recall accuracy, response times, and confidence. Logistic mixed-effects models test whether people recall a visit more accurately [in the same location](src/analysis/cdm_analysis.R#L93) and how this effect varies with [visit frequency](src/analysis/cdm_analysis.R#L154) and [time spent there](src/analysis/cdm_analysis.R#L210).
 
