@@ -19,7 +19,7 @@ Does returning to a familiar place help people remember a past visit? I independ
 
 The [R script](src/analysis/cdm_analysis.R) summarizes recall accuracy, response times, and confidence. Logistic mixed-effects models test whether people recall a visit more accurately [in the same location](src/analysis/cdm_analysis.R#L93) and how this effect varies with [visit frequency](src/analysis/cdm_analysis.R#L154) and [time spent there](src/analysis/cdm_analysis.R#L210).
 
-The script is adapted from the [study’s OSF archive](https://osf.io/wy5hv/files/3szu7) under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Participant data are excluded.
+Participant data are excluded.
 
 ## Reference
 
