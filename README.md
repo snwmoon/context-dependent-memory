@@ -1,17 +1,19 @@
 # Context-dependent memory in everyday life
 
-*Research · Hanyang University · Python and scikit-mobility*
+*Flask · SQLAlchemy · Python · Hanyang University*
 
-Does returning to a place help you remember a previous visit? [Choi et al. (2025)](#reference) studied this question using five weeks of smartphone location tracking and memory prompts delivered during daily life.
+Does returning to a familiar place help people remember a past visit? I built the Flask backend for the experience sampling study described in [Choi et al. (2025)](#reference). Over five weeks, the system used smartphone GPS updates to time memory prompts and ask participants where they had been at a particular moment.
 
-## Code guide
+## Inside the Flask application
 
-- [Stay detection and clustering](src/stop_point) filters GPS fixes, groups visits into places, and assigns later visits to existing or new clusters.
-- [Prompt timing](src/experience_sampling/prompt_timing.py) checks location stability, time of day, and prior prompts before drawing a sampling time.
-- [Cue selection](src/experience_sampling/cue_selection.py) balances same-place and different-place questions and skips answered visits.
-- [Time utilities](src/trac_lib.py) calculate visit midpoints and convert timestamps.
+1. [Receive GPS updates](src/app.py#L79). The server checks location stability, the study window, and recent prompts.
+2. [Choose a past visit](src/experience_sampling/cue_selection.py). The scheduler balances questions about the current place and other places.
+3. [Collect the response](src/app.py#L134). Participants select a location on a map and rate their confidence.
+4. [Record the trial](src/models.py). The database tracks place labels, response times, and completion status.
 
-The sampling functions are extracted from the study application. Participant data, deployment code, and messaging integrations are excluded.
+[GPS processing](src/stop_point) groups stays into recurring places. The [aging analysis](https://github.com/snwmoon/memory-retrieval-aging) uses these visit records to study recall.
+
+This source selection omits participant data, private integrations, task templates, and deployment settings.
 
 ## Reference
 
