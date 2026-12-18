@@ -1,8 +1,8 @@
 # Context-dependent memory in everyday life
 
-*Flask · SQLAlchemy · Python · Hanyang University*
+*Flask · SQLAlchemy · Python · R · Hanyang University*
 
-Does returning to a familiar place help people remember a past visit? I built the Flask backend for the experience sampling study described in [Choi et al. (2025)](#reference). Over five weeks, the system used smartphone GPS updates to time memory prompts and ask participants where they had been at a particular moment.
+Does returning to a familiar place help people remember a past visit? I built the Flask backend and contributed to the statistical analyses in [Choi et al. (2025)](#reference). Over five weeks, the system used smartphone GPS updates to time memory prompts and ask participants where they had been at a particular moment.
 
 ## Inside the Flask application
 
@@ -13,7 +13,11 @@ Does returning to a familiar place help people remember a past visit? I built th
 
 [GPS processing](src/stop_point) groups stays into recurring places. The [aging analysis](https://github.com/snwmoon/memory-retrieval-aging) uses these visit records to study recall.
 
-This source selection omits participant data, private integrations, task templates, and deployment settings.
+## Statistical analysis
+
+The [R script](src/analysis/cdm_analysis.R) summarizes recall accuracy, response times, and confidence. Logistic mixed-effects models test whether people recall a visit more accurately [in the same location](src/analysis/cdm_analysis.R#L93) and how this effect varies with [visit frequency](src/analysis/cdm_analysis.R#L154) and [time spent there](src/analysis/cdm_analysis.R#L210).
+
+The script is adapted from the [study’s OSF archive](https://osf.io/wy5hv/files/3szu7) under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Participant data are excluded.
 
 ## Reference
 
